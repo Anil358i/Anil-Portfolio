@@ -1,550 +1,215 @@
-/* ==========================================================
-   Anil Adepu portfolio: Apple-style theme
-   Light grey page, white matte panels, large rounded corners,
-   San Francisco type (Inter as the fallback on non-Apple
-   devices), tight bold headlines, Apple-blue links.
 
-   ONE file styles all 7 pages:
-     index.html
-     work-docklands.html   work-carroll.html   work-uniquehire.html
-     project-illu-ai.html  project-hall-reservation.html
-     project-embrace-space.html
-   ========================================================== */
+/* =================================
+   MINIMAL CENTRED HERO
+================================= */
 
-/* Inter (SIL Open Font License), self-hosted so it works offline
-   and needs no Google Fonts request. Only used where San Francisco
-   is not installed (Windows, Android, Linux). */
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+.hero {
+  text-align: center;
+  padding-top: 90px;
+  padding-bottom: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-:root {
-  --bg: #f5f5f7;            /* page */
-  --panel: #ffffff;         /* matte card surface */
-  --ink: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #d2d2d7;
-  --placeholder: #e8e8ed;
-  --blue: #0071e3;          /* buttons */
-  --blue-hover: #0077ed;
-  --link: #0066cc;          /* text links */
-  --ring: rgba(0, 113, 227, 0.6);
-
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-          "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  --radius: 28px;           /* big cards */
-  --radius-sm: 18px;        /* images and inner panels */
-  --img-col: 20rem;         /* index: image column width */
-  --measure: 65ch;
+.hero .profile-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 28px;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  opacity: 0.65;
+  margin-bottom: 14px;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
+.hero h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -4px;
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 1.0625rem;
-  line-height: 1.47;
-  letter-spacing: -0.01em;
-  font-optical-sizing: auto;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-img {
-  display: block;
-  max-width: 100%;
+.hero h2 {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 400;
+  margin: 14px 0;
+  opacity: 0.8;
 }
 
-a {
+.hero-description {
+  max-width: 510px;
+  font-size: 17px;
+  line-height: 1.7;
+  opacity: 0.7;
+  margin: 12px auto 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.25s ease;
+}
+
+.hero-button.primary {
+  background: #0071e3;
+  color: #fff;
+}
+
+.hero-button.secondary {
+  border: 1px solid currentColor;
   color: inherit;
 }
 
-a:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 3px;
-  border-radius: 6px;
+.hero-button:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
 }
 
-/* ---------- Page width ---------- */
-
-.wrap {
-  width: 100%;
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 1.5rem);
-}
-
-/* ==========================================================
-   INDEX PAGE
-   ========================================================== */
-
-/* ---------- Profile header ---------- */
-
-.profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding-block: 4rem 1rem;
-}
-
-.profile-photo {
-  width: 9rem;
-  height: 9rem;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--placeholder);
-}
-
-.profile h1 {
-  margin: 1.25rem 0 0;
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.03em;
-}
-
-.profile-links {
-  display: flex;
-  flex-wrap: wrap;
+.hero .profile-links {
   justify-content: center;
-  gap: 0.625rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 25px;
+  gap: 25px;
 }
 
-.profile-links a {
-  display: inline-block;
-  padding: 0.5rem 1.25rem;
-  border-radius: 999px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 0.15s;
-}
 
-.profile-links a:hover {
-  background: var(--blue-hover);
-}
-
-/* ---------- Sections ---------- */
+/* =================================
+   CENTRED SECTION HEADINGS
+================================= */
 
 .section {
-  padding-block: 3.5rem 0;
+  padding-top: 55px;
+  padding-bottom: 65px;
 }
 
-.section h2 {
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  letter-spacing: -1.5px;
   margin: 0;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
 }
 
-/* ---------- Entry cards (work + projects) ---------- */
 
-.items {
+/* =================================
+   THREE CLICKABLE IMAGE CARDS
+================================= */
+
+.showcase-grid {
   display: grid;
-  gap: 1.25rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
-/* One card per entry: [image] [text] */
-.item {
-  display: grid;
-  grid-template-columns: minmax(0, var(--img-col)) minmax(0, 1fr);
-  column-gap: 2rem;
-  align-items: start;
-  padding: 1.25rem;
-  background: var(--panel);
-  border-radius: var(--radius);
-}
-
-/* Same 8:5 frame for every image, whatever the source size */
-.img-link {
+.showcase-card {
+  position: relative;
   display: block;
-  aspect-ratio: 8 / 5;
   overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--placeholder);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  aspect-ratio: 4 / 3;
+  background: #20242d;
 }
 
-.img-link img {
+.showcase-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-/* Text column: stacks from the top, left-aligned */
-.item-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  padding-block: 0.25rem;
-  text-align: left;
+.showcase-card:hover img {
+  transform: scale(1.045);
 }
 
-.item-body > * {
-  max-width: var(--measure);
+.showcase-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 45px 20px 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  color: #fff;
 }
 
-.item h3 {
+.showcase-caption h3 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.showcase-caption p {
+  font-size: 14px;
   margin: 0;
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  opacity: 0.8;
 }
 
-.item h3 a {
-  text-decoration: none;
-}
 
-.item h3 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
 
-.meta {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
+@media (max-width: 768px) {
 
-/* Bullet lists (work) */
-.points {
-  margin: 0.875rem 0 0;
-  padding-left: 1.2rem;
-  list-style: disc;
-}
-
-.points li {
-  margin: 0 0 0.5rem;
-  padding-left: 0.15rem;
-}
-
-.points li:last-child {
-  margin-bottom: 0;
-}
-
-/* Paragraph description (projects) */
-.desc {
-  margin: 0.875rem 0 0;
-}
-
-.stack {
-  margin: 0.75rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.stack b {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-/* Links row */
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem 1.5rem;
-  margin-top: 1rem;
-}
-
-.link {
-  color: var(--link);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-/* ==========================================================
-   DETAIL PAGES (work-*.html, project-*.html)
-   Hero image (rounded top) sits flush on a matte white panel
-   (rounded bottom), so the two read as one card.
-   ========================================================== */
-
-.detail {
-  max-width: 62rem;
-  padding-block: 1.5rem 3rem;
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--link);
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-
-.back::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-left: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-}
-
-.back:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.detail h1 {
-  margin: 2rem 0 0;
-  text-align: center;
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.03em;
-}
-
-.detail > .meta {
-  margin: 0.75rem 0 2.5rem;
-  text-align: center;
-  font-size: 1.15rem;
-}
-
-/* Hero: rounded on top, square on the bottom */
-.detail-hero {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  border-radius: var(--radius) var(--radius) 0 0;
-  background: var(--placeholder);
-}
-
-/* Matte panel directly under the hero: square on top, rounded on the bottom */
-.detail-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
-  gap: 2.5rem;
-  align-items: start;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  background: var(--panel);
-  border-radius: 0 0 var(--radius) var(--radius);
-}
-
-.detail-main {
-  min-width: 0;
-}
-
-.detail-block + .detail-block {
-  margin-top: 2.25rem;
-}
-
-.detail-block h2 {
-  margin: 0 0 0.6rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.detail-block p {
-  margin: 0;
-  max-width: var(--measure);
-}
-
-.detail-block ul {
-  margin: 0;
-  padding-left: 1.2rem;
-  max-width: var(--measure);
-  list-style: disc;
-}
-
-.detail-block li {
-  margin: 0 0 0.7rem;
-  padding-left: 0.15rem;
-}
-
-.detail-block li:last-child {
-  margin-bottom: 0;
-}
-
-/* Extra content that any detail page may include */
-.detail-block h3 {
-  margin: 1.5rem 0 0.4rem;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-}
-
-.detail-block ol {
-  margin: 0;
-  padding-left: 1.4rem;
-  max-width: var(--measure);
-}
-
-.detail-block p + p,
-.detail-block p + ul,
-.detail-block ul + p {
-  margin-top: 0.875rem;
-}
-
-.detail-block a,
-.glance a {
-  color: var(--link);
-  text-decoration: none;
-}
-
-.detail-block a:hover,
-.glance a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.detail-block img {
-  width: 100%;
-  height: auto;
-  margin-top: 1rem;
-  border-radius: var(--radius-sm);
-}
-
-.detail-block .links {
-  margin-top: 1.25rem;
-}
-
-.detail-block .stack {
-  margin-top: 0.875rem;
-}
-
-/* "At a glance" summary card */
-.glance {
-  position: sticky;
-  top: 1.5rem;
-  padding: 1.5rem;
-  background: var(--bg);
-  border-radius: var(--radius-sm);
-}
-
-.glance h2 {
-  margin: 0 0 1.25rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.glance dl {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-}
-
-.glance dl > div + div {
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-
-.glance dt {
-  margin: 0 0 0.15rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.glance dd {
-  margin: 0;
-  font-size: 0.975rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-/* ---------- Footer ---------- */
-
-footer {
-  margin-top: 3rem;
-  padding-block: 1.5rem 2.5rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-/* Detail pages already have their own bottom padding */
-.detail + footer {
-  margin-top: 0;
-}
-
-/* ==========================================================
-   SMALLER SCREENS
-   ========================================================== */
-
-@media (max-width: 47.5rem) {
-  :root {
-    --radius: 22px;
-    --radius-sm: 14px;
+  .hero {
+    padding-top: 65px;
+    padding-bottom: 65px;
   }
 
-  .profile {
-    padding-block: 2.5rem 0.5rem;
+  .hero h1 {
+    letter-spacing: -2px;
   }
 
-  .section {
-    padding-block: 2.5rem 0;
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
   }
 
-  /* Index: image on top, text below */
-  .item {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.25rem;
-    padding: 1rem;
+  .showcase-caption {
+    padding: 35px 12px 14px;
   }
 
-  .item-body {
-    padding-inline: 0.25rem;
-    padding-bottom: 0.5rem;
+  .showcase-caption h3 {
+    font-size: 16px;
   }
 
-  /* Detail: single column, summary card under the text */
-  .detail-hero {
+  .showcase-caption p {
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width: 520px) {
+
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-card {
     aspect-ratio: 16 / 10;
   }
 
-  .detail-body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+  .hero-description {
+    font-size: 15px;
   }
 
-  .glance {
-    position: static;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
 }
