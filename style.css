@@ -1,176 +1,215 @@
 
-/* ==================================================
-   REWORKED HERO SECTION
-   ================================================== */
+/* =================================
+   MINIMAL CENTRED HERO
+================================= */
 
-.profile.hero {
-  width: 100%;
-  max-width: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: clamp(3.5rem, 7vw, 6rem) 1.5rem 4.5rem;
+.hero {
+  text-align: center;
+  padding-top: 90px;
+  padding-bottom: 110px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
 }
 
-/* Profile photo */
 .hero .profile-photo {
-  width: 112px;
-  height: 112px;
-  margin: 0 0 1.8rem;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   object-fit: cover;
+  margin-bottom: 28px;
 }
 
-/* Small professional label */
 .hero-label {
-  margin: 0 0 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  opacity: 0.65;
+  margin-bottom: 14px;
 }
 
-/* Main name */
 .hero h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -4px;
   margin: 0;
-  color: var(--ink);
-  font-size: clamp(3.5rem, 7.5vw, 6.5rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.065em;
 }
 
-/* Professional title */
-.hero .hero-role {
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+.hero h2 {
+  font-size: clamp(22px, 3vw, 34px);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+  margin: 14px 0;
+  opacity: 0.8;
 }
 
-/* Introduction */
-.hero .hero-intro {
-  max-width: 620px;
-  margin: 1.5rem auto 0;
-  color: var(--muted);
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+.hero-description {
+  max-width: 510px;
+  font-size: 17px;
   line-height: 1.7;
+  opacity: 0.7;
+  margin: 12px auto 28px;
 }
 
-/* Call-to-action buttons */
-.hero-actions {
+.hero-buttons {
   display: flex;
   justify-content: center;
-  align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
 }
 
 .hero-button {
-  min-height: 52px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0.85rem 1.8rem;
-  border: 1px solid var(--blue);
-  border-radius: 999px;
-  font-family: var(--font);
-  font-size: 1rem;
-  font-weight: 500;
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 30px;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
+  font-size: 14px;
+  transition: 0.25s ease;
 }
 
 .hero-button.primary {
-  background: var(--blue);
+  background: #0071e3;
   color: #fff;
-}
-
-.hero-button.primary:hover {
-  background: var(--blue-hover);
 }
 
 .hero-button.secondary {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--ink);
+  border: 1px solid currentColor;
+  color: inherit;
 }
 
-.hero-button.secondary:hover {
-  background: var(--ink);
+.hero-button:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.hero .profile-links {
+  justify-content: center;
+  margin-top: 25px;
+  gap: 25px;
+}
+
+
+/* =================================
+   CENTRED SECTION HEADINGS
+================================= */
+
+.section {
+  padding-top: 55px;
+  padding-bottom: 65px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+
+/* =================================
+   THREE CLICKABLE IMAGE CARDS
+================================= */
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.showcase-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  aspect-ratio: 4 / 3;
+  background: #20242d;
+}
+
+.showcase-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.showcase-card:hover img {
+  transform: scale(1.045);
+}
+
+.showcase-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 45px 20px 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
   color: #fff;
 }
 
-/* Social links: one centred horizontal row */
-.hero .hero-socials {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2rem;
-  margin: 2rem 0 0;
-  padding: 0;
+.showcase-caption h3 {
+  font-size: 20px;
+  margin: 0 0 6px;
 }
 
-.hero-socials a {
-  display: inline-block;
-  color: var(--link);
-  font-size: 1rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.2s;
+.showcase-caption p {
+  font-size: 14px;
+  margin: 0;
+  opacity: 0.8;
 }
 
-.hero-socials a:hover {
-  color: var(--blue-hover);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
 
-/* Mobile alignment */
-@media (max-width: 600px) {
-  .profile.hero {
-    padding: 3rem 1.25rem 3rem;
-  }
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
 
-  .hero .profile-photo {
-    width: 92px;
-    height: 92px;
+@media (max-width: 768px) {
+
+  .hero {
+    padding-top: 65px;
+    padding-bottom: 65px;
   }
 
   .hero h1 {
-    font-size: clamp(2.8rem, 12vw, 4rem);
+    letter-spacing: -2px;
   }
 
-  .hero .hero-role {
-    font-size: 1.55rem;
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
   }
 
-  .hero .hero-intro {
-    font-size: 1rem;
+  .showcase-caption {
+    padding: 35px 12px 14px;
   }
 
-  .hero-actions {
-    width: 100%;
-    gap: 0.75rem;
+  .showcase-caption h3 {
+    font-size: 16px;
   }
 
-  .hero-button {
-    min-height: 48px;
-    padding: 0.75rem 1.25rem;
+  .showcase-caption p {
+    font-size: 12px;
   }
 
-  .hero .hero-socials {
-    gap: 1.5rem;
-    margin-top: 1.75rem;
+}
+
+@media (max-width: 520px) {
+
+  .showcase-grid {
+    grid-template-columns: 1fr;
   }
+
+  .showcase-card {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
 }
