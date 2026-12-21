@@ -17,8 +17,6 @@
     background: #f8f9fc;
 }
 
-/* Moving background lights */
-
 .hero::before,
 .hero::after {
     content: "";
@@ -48,15 +46,9 @@
 }
 
 @keyframes backgroundDrift {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-    50% {
-        transform: translate(35px, -30px) scale(1.12);
-    }
-    100% {
-        transform: translate(-20px, 35px) scale(0.95);
-    }
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(35px, -30px) scale(1.12); }
+    100% { transform: translate(-20px, 35px) scale(0.95); }
 }
 
 /* Hero content */
@@ -107,7 +99,7 @@
     margin: 15px auto 30px;
 }
 
-/* Buttons */
+/* Main buttons */
 
 .hero-buttons {
     display: flex;
@@ -185,9 +177,7 @@
     transform: translateY(-3px);
 }
 
-/* =========================================
-   FLOATING PROJECT / EXPERIENCE CHIPS
-========================================= */
+/* Floating background cards */
 
 .floating-showcase {
     position: absolute;
@@ -249,17 +239,11 @@
 }
 
 @keyframes cardFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-15px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
 }
 
-/* =========================================
-   FLOATING PROJECT IMAGE CARDS
-========================================= */
+/* Project and experience cards */
 
 .showcase-grid {
     display: grid;
@@ -296,12 +280,8 @@
 }
 
 @keyframes projectFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-7px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
 .showcase-card img {
@@ -337,9 +317,7 @@
     opacity: 0.85;
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+/* Mobile responsiveness */
 
 @media (max-width: 768px) {
     .hero {
@@ -400,7 +378,7 @@
     }
 }
 
-/* Respect visitors who prefer reduced motion */
+/* Reduced-motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
     .hero::before,
