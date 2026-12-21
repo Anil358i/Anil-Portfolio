@@ -1,215 +1,419 @@
 
-/* =================================
-   MINIMAL CENTRED HERO
-================================= */
+/* =========================================
+   ANIMATED PROFESSIONAL HERO
+========================================= */
 
 .hero {
-  text-align: center;
-  padding-top: 90px;
-  padding-bottom: 110px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 720px;
+    padding: 85px 20px 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #f8f9fc;
+}
+
+/* Moving background lights */
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(75px);
+    pointer-events: none;
+    animation: backgroundDrift 12s ease-in-out infinite alternate;
+}
+
+.hero::before {
+    width: 380px;
+    height: 380px;
+    background: rgba(78, 112, 230, 0.17);
+    top: 5%;
+    left: -130px;
+}
+
+.hero::after {
+    width: 420px;
+    height: 420px;
+    background: rgba(154, 112, 230, 0.13);
+    right: -150px;
+    bottom: 0;
+    animation-delay: -5s;
+}
+
+@keyframes backgroundDrift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(35px, -30px) scale(1.12);
+    }
+    100% {
+        transform: translate(-20px, 35px) scale(0.95);
+    }
+}
+
+/* Hero content */
+
+.hero > *:not(.floating-showcase) {
+    position: relative;
+    z-index: 2;
 }
 
 .hero .profile-photo {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 28px;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 30px;
+    border: 4px solid rgba(255,255,255,0.9);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.10);
 }
 
 .hero-label {
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: 600;
-  opacity: 0.65;
-  margin-bottom: 14px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    color: #53627c;
+    margin-bottom: 14px;
 }
 
 .hero h1 {
-  font-size: clamp(48px, 8vw, 88px);
-  line-height: 1.05;
-  letter-spacing: -4px;
-  margin: 0;
+    font-size: clamp(48px, 8vw, 90px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    margin: 0;
+    color: #151923;
 }
 
 .hero h2 {
-  font-size: clamp(22px, 3vw, 34px);
-  font-weight: 400;
-  margin: 14px 0;
-  opacity: 0.8;
+    font-size: clamp(23px, 3vw, 36px);
+    font-weight: 400;
+    margin: 17px 0;
+    color: #454d5e;
 }
 
 .hero-description {
-  max-width: 510px;
-  font-size: 17px;
-  line-height: 1.7;
-  opacity: 0.7;
-  margin: 12px auto 28px;
+    max-width: 550px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #667085;
+    margin: 15px auto 30px;
 }
 
+/* Buttons */
+
 .hero-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
 .hero-button {
-  display: inline-block;
-  padding: 13px 25px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-size: 14px;
-  transition: 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
 .hero-button.primary {
-  background: #0071e3;
-  color: #fff;
+    background: #4e6fe0;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(78,111,224,0.22);
 }
 
 .hero-button.secondary {
-  border: 1px solid currentColor;
-  color: inherit;
+    background: rgba(255,255,255,0.75);
+    color: #202738;
+    border: 1px solid #d6dbe6;
 }
 
 .hero-button:hover {
-  transform: translateY(-2px);
-  opacity: 0.85;
+    transform: translateY(-4px);
 }
 
-.hero .profile-links {
-  justify-content: center;
-  margin-top: 25px;
-  gap: 25px;
+/* Social links */
+
+.profile-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0;
 }
 
-
-/* =================================
-   CENTRED SECTION HEADINGS
-================================= */
-
-.section {
-  padding-top: 55px;
-  padding-bottom: 65px;
+.profile-links li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 38px;
+.profile-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 19px;
+    border: 1px solid #dce1eb;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.72);
+    color: #35415a;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.section-heading h2 {
-  font-size: clamp(30px, 5vw, 44px);
-  letter-spacing: -1.5px;
-  margin: 0;
+.profile-links a:hover {
+    background: #202b45;
+    color: #fff;
+    border-color: #202b45;
+    transform: translateY(-3px);
 }
 
+/* =========================================
+   FLOATING PROJECT / EXPERIENCE CHIPS
+========================================= */
 
-/* =================================
-   THREE CLICKABLE IMAGE CARDS
-================================= */
+.floating-showcase {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.float-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 17px;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.76);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 35px rgba(35,45,75,0.09);
+    color: #28334b;
+    font-size: 13px;
+    font-weight: 600;
+    animation: cardFloat 6s ease-in-out infinite;
+}
+
+.float-card span {
+    font-size: 20px;
+}
+
+.float-card small {
+    display: block;
+    font-size: 10px;
+    color: #818ba0;
+    font-weight: 400;
+    margin-top: 3px;
+}
+
+.float-one {
+    top: 25%;
+    left: 8%;
+}
+
+.float-two {
+    top: 35%;
+    right: 8%;
+    animation-delay: -2s;
+}
+
+.float-three {
+    bottom: 19%;
+    left: 13%;
+    animation-delay: -4s;
+}
+
+.float-four {
+    bottom: 15%;
+    right: 12%;
+    animation-delay: -1s;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* =========================================
+   FLOATING PROJECT IMAGE CARDS
+========================================= */
 
 .showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
 }
 
 .showcase-card {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 16px;
-  text-decoration: none;
-  color: inherit;
-  aspect-ratio: 4 / 3;
-  background: #20242d;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 18px;
+    text-decoration: none;
+    color: inherit;
+    aspect-ratio: 4 / 3;
+    background: #20242d;
+    box-shadow: 0 12px 30px rgba(20,30,50,0.09);
+    animation: projectFloat 7s ease-in-out infinite;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.showcase-card:nth-child(2) {
+    animation-delay: -2s;
+}
+
+.showcase-card:nth-child(3) {
+    animation-delay: -4s;
+}
+
+.showcase-card:hover {
+    animation-play-state: paused;
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 22px 45px rgba(20,30,50,0.17);
+}
+
+@keyframes projectFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
 }
 
 .showcase-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
 }
 
 .showcase-card:hover img {
-  transform: scale(1.045);
+    transform: scale(1.06);
 }
 
 .showcase-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 45px 20px 20px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-  color: #fff;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 45px 20px 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.86));
+    color: #fff;
 }
 
 .showcase-caption h3 {
-  font-size: 20px;
-  margin: 0 0 6px;
+    font-size: 20px;
+    margin: 0 0 6px;
 }
 
 .showcase-caption p {
-  font-size: 14px;
-  margin: 0;
-  opacity: 0.8;
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.85;
 }
 
-
-/* =================================
-   MOBILE RESPONSIVENESS
-================================= */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 768px) {
+    .hero {
+        min-height: 650px;
+        padding: 65px 20px;
+    }
 
-  .hero {
-    padding-top: 65px;
-    padding-bottom: 65px;
-  }
+    .hero h1 {
+        letter-spacing: -2px;
+    }
 
-  .hero h1 {
-    letter-spacing: -2px;
-  }
+    .float-card {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
 
-  .showcase-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-  }
+    .float-one {
+        left: 2%;
+        top: 8%;
+    }
 
-  .showcase-caption {
-    padding: 35px 12px 14px;
-  }
+    .float-two {
+        right: 2%;
+        top: 18%;
+    }
 
-  .showcase-caption h3 {
-    font-size: 16px;
-  }
+    .float-three {
+        left: 2%;
+        bottom: 5%;
+    }
 
-  .showcase-caption p {
-    font-size: 12px;
-  }
+    .float-four {
+        right: 2%;
+        bottom: 5%;
+    }
 
+    .showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
 }
 
 @media (max-width: 520px) {
+    .hero {
+        min-height: 700px;
+    }
 
-  .showcase-grid {
-    grid-template-columns: 1fr;
-  }
+    .float-card {
+        display: none;
+    }
 
-  .showcase-card {
-    aspect-ratio: 16 / 10;
-  }
+    .showcase-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .hero-description {
-    font-size: 15px;
-  }
+    .hero-description {
+        font-size: 15px;
+    }
+}
 
+/* Respect visitors who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after,
+    .float-card,
+    .showcase-card {
+        animation: none !important;
+    }
+
+    .showcase-card,
+    .showcase-card img,
+    .hero-button,
+    .profile-links a {
+        transition: none !important;
+    }
 }
